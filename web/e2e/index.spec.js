@@ -115,6 +115,42 @@ test.describe('安裝技能的指令：裝完先列執行方案，再直接接�
   });
 });
 
+// 使用者要求：UI 健檢也要能直接複製，貼到 App 的 Claude Code 就會動手（多數 App 沒裝 visual 組合，指令要自己補裝）
+test.describe('健檢更新：UI 健檢指令', () => {
+  test('沒裝過也能用：只補裝 3 個技能、先試跑，診斷完就停、等我選範圍', async ({ page }) => {
+    await openOps(page);
+    const v = await page.locator('#uiAuditPrompt').inputValue();
+    const m = v.match(/--skills (\S+)/);
+    expect(m, '要用 --skills 只裝需要的技能').not.toBeNull();
+    const paths = m[1].split(',');
+    expect(paths.sort()).toEqual(['community/skills/design-taste-frontend', 'community/skills/ui-audit', 'community/skills/ui-ux-pro-max']);
+    // 技能改名或搬家時，這裡會先紅燈（不然使用者貼了才發現裝不到）
+    for (const p of paths) expect(fs.existsSync(path.join(__dirname, '../..', p, 'SKILL.md')), p).toBe(true);
+    expect(v).not.toMatch(/--packs/);
+    expect(v).toMatch(/--dry-run/);
+    // 剛裝的技能這個對話可能還叫不出來 → 要直接讀檔
+    expect(v).toContain('.claude/skills/ui-audit/SKILL.md');
+    expect(v).toMatch(/沒有就直接告訴我/);
+    // 改版範圍要使用者選：不能套用安裝指令共用的「列完就直接照方案做」
+    expect(v).toMatch(/先不要改程式[\s\S]*等我選/);
+    expect(v).not.toMatch(/直接照方案做/);
+    // 雲端容器會被回收：診斷報告要推上去
+    expect(v).toMatch(/\.ui-audit\/[\s\S]*合併推送/);
+    expect(v).toMatch(/Playwright 開 iPhone 尺寸/);
+  });
+
+  test('複製按鈕複製的就是畫面上的指令，手機寬度不會左右滑', async ({ page }) => {
+    await openOps(page);
+    await expect(page.locator('#uiAuditPrompt')).toBeVisible();
+    await page.locator('button[data-copy="uiAuditPrompt"]').click();
+    const clip = await page.evaluate(() => navigator.clipboard.readText());
+    expect(clip).toBe(await page.locator('#uiAuditPrompt').inputValue());
+    expect(clip.length).toBeGreaterThan(200);
+    await expect(page.locator('#toast')).toHaveText('已複製 ✓');
+    await expectNoHorizontalScroll(page);
+  });
+});
+
 // claude.ai 網頁版不能從 GitHub 裝技能，只能上傳 ZIP；部署時 build_zips.py 打包並把路徑寫進 catalog.json
 test.describe('技能卡片的「下載 ZIP」（給 claude.ai 網頁版上傳）', () => {
   async function openBrowse(page) {

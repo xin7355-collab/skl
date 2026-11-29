@@ -210,10 +210,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
     </div>
     <p class="hint" style="margin-top:6px">X-Ray 不用開 Claude、幾秒就有建議，但只看檔案結構；Claude 會讀程式內容，比較準。</p>
     <br>
-    <p class="hint">下面兩個在已經裝過技能的 App 裡使用。</p>
+    <p class="hint">防禦準則健檢與更新要在已經裝過技能的 App 裡使用；UI 健檢沒裝也能用（會先補裝需要的技能）。</p>
     <b>防禦準則健檢</b>
     <textarea id="auditPrompt" class="out" readonly>用 app-guardrails-audit 幫這個 repo 做一次防禦準則健檢。每一條都打開原始碼確認是不是真問題，依「必修／建議修／提醒」分級回報，每條寫檔案與行號、會在什麼情境出事、怎麼修。先不要改程式，等我決定。</textarea>
     <div class="row"><button class="btn" data-copy="auditPrompt">複製健檢指令</button></div>
+    <br>
+    <b>UI 健檢（介面好不好用）</b>
+    <p class="hint">診斷無障礙、觸控、版面、效能等 10 類問題，附檔案與行號；先只診斷，要改哪些由你選。沒有介面的 App 會直接說不用做。</p>
+    <textarea id="uiAuditPrompt" class="out" readonly></textarea>
+    <div class="row"><button class="btn" data-copy="uiAuditPrompt">複製 UI 健檢指令</button></div>
     <br>
     <b>把技能更新到最新版</b>
     <textarea id="updatePrompt" class="out" readonly></textarea>
@@ -354,6 +359,22 @@ const AUTO_PROMPT = `從 ${REPO} 取得技能庫：${FETCH_CMD}\n` +
   `commit，並回報裝了哪些、為什麼。` + FOLLOW_UP;
 const UPDATE_PROMPT = `從 ${REPO} 用 app-bootstrap 把這個 repo 已安裝的技能更新到最新版（bootstrap_app.py update），回報更新了哪些，然後 commit。`;
 const UPDATE_CMD = `${FETCH_CMD} && python3 ${TOOL} update --target .`;
+// UI 健檢：多數 App 沒裝 visual 組合（12 個技能），所以只補裝 ui-audit 用到的 3 個，貼了就能跑。
+// 裝技能的守則是「裝完列方案就直接做」，但改版範圍要使用者選，所以明講這次不列方案、診斷完就停。
+// 報告要推上去：雲端對話閒置後容器會被回收，使用者隔天才選範圍時 Phase 2 會讀不到診斷報告。
+const UI_AUDIT_SKILLS = ["ui-audit", "ui-ux-pro-max", "design-taste-frontend"];
+const UI_AUDIT_PROMPT = `幫這個 App 做一次 UI／UX 健檢（skl 的 ui-audit 技能：診斷 → 改版 → 驗證）。\n` +
+  `0. 先看這個 repo 有沒有使用者介面（網頁、PWA、手機或桌面 App 畫面）；沒有就直接告訴我，不用安裝也不用做。\n` +
+  `1. 檢查 .claude/skills/ 有沒有 ${UI_AUDIT_SKILLS.join("、")}；缺的才從 ${REPO} 取得技能庫（${FETCH_CMD}），` +
+  `用 python3 ${TOOL} install --target . --skills ${UI_AUDIT_SKILLS.map((s) => "community/skills/" + s).join(",")} ` +
+  `先試跑（--dry-run）再正式安裝。這次裝技能只為了做健檢，不用另外列執行方案。\n` +
+  `2. 讀 .claude/skills/ui-audit/SKILL.md 照它做（剛裝的技能這個對話可能還叫不出來，直接讀檔照做）。` +
+  `這一步只做 Phase 1 診斷：10 類問題依嚴重程度分級，每條寫檔案與行號、使用者在 iPhone 上會遇到什麼、怎麼修；` +
+  `網頁要用 Playwright 開 iPhone 尺寸實際看過再下結論，不要只讀程式猜。\n` +
+  `3. 技能和診斷報告（.ui-audit/）commit，照 CLAUDE.md 合併推送：雲端對話閒置後容器會被回收，沒推的檔案會不見。\n` +
+  `4. 先不要改程式。列出建議先改的範圍（影響最大的排前面），等我選。\n` +
+  `我選好之後：照 SKILL.md 的 Phase 2 改版、Phase 3 驗證（這個 repo 的 CLAUDE.md 與既有配色規則優先；` +
+  `改完用 Playwright 手機尺寸前後對照），照 CLAUDE.md 合併推送，回報做了什麼、驗過什麼、沒驗到什麼。`;
 
 // 「該裝哪些技能」：只建議不安裝（使用者要先看清單再決定），所以跟 AUTO_PROMPT 分開
 function repoOf(v) {
@@ -525,6 +546,7 @@ function wire() {
   $("copyPackCmd").addEventListener("click", () => copyText(packCmd(orderedPacks())));
   $("copyUpdateCmd").addEventListener("click", () => copyText(UPDATE_CMD));
   $("updatePrompt").value = UPDATE_PROMPT;
+  $("uiAuditPrompt").value = UI_AUDIT_PROMPT;
   $("advRepo").value = store.get("advRepo", "");
   $("advRepo").addEventListener("input", paintAdvice);
   $("advPick").addEventListener("change", () => { paintAdvice(); if ($("advPick").value === "__url") $("advRepo").focus(); });
