@@ -29,22 +29,22 @@
       "note": "eval 是在本機 headless Chrome 頁面內執行（DevTools 管線）、base64 是截圖、rmtree 只刪自己的暫存資料夾（2026-10-06）"
     },
     "superpowers/skills/brainstorming": {
-      "sha256": "6dd215541b5e84dbcd72f9239c2d815255c0f6abe6f01426fcf862727dbf2180",
+      "sha256": "705e94be34b66e071465f55c87c2fdbdbd98fbceb02da59130ca07cb75e72e9b",
       "categories": [
         "CMD-INJECT",
         "CODE-EXEC"
       ],
       "verdict_at_review": "FAIL",
-      "note": "server.cjs 的 exec 只在使用者設定 BRAINSTORM_OPEN 並自訂 BRAINSTORM_OPEN_CMD 時開瀏覽器，其餘用 execFile 不經 shell（2026-09-24 審查；2026-10-15 同步 7.0.0 後重審，同一段程式）"
+      "note": "server.cjs 的 exec 只在使用者設定 BRAINSTORM_OPEN 並自訂 BRAINSTORM_OPEN_CMD 時開瀏覽器，其餘用 execFile 不經 shell（2026-09-24 審查；2026-10-15 同步 7.0.0 後重審，同一段程式；2026-12-07 同步 7.0.2 後重審：server.cjs 沒變，start-server.sh 只多了把專案路徑轉成絕對路徑）"
     },
     "superpowers/skills/writing-skills": {
-      "sha256": "5c1e1bcab7b97349563f4bde413f62f9304bdf10ed96d916f77490d03c1cb25d",
+      "sha256": "3ed42e7bc85df6f84ff7bffa910db4b289b9a2758236cfb46fadcfd288e4b86d",
       "categories": [
         "CMD-INJECT",
         "CODE-EXEC"
       ],
       "verdict_at_review": "FAIL",
-      "note": "render-graphs.js 用 execFileSync 呼叫 graphviz 產生圖（2026-09-24）"
+      "note": "render-graphs.js 用 execFileSync 呼叫 graphviz 產生圖（2026-09-24；2026-12-07 同步 7.0.2 後重審：render-graphs.js 沒變，其餘是把說明搬進 references/）"
     },
     "community/skills/huashu-art-motion": {
       "sha256": "8c2412b8b8b584ae6fde14d7c7e9a62c54ffd823a1e07138d13533fe21f7a490",

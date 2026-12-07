@@ -63,7 +63,7 @@
     ]
   },
   "workflow": {
-    "desc": "開發方法論（superpowers）：先腦力激盪與寫計畫、系統化除錯、測試先行、修 bug 要證明測試先紅後綠、完成前必驗證、請求程式審查；防止 AI 偷降標準過關、用官方文件查證",
+    "desc": "開發方法論（superpowers）：先腦力激盪與寫計畫、系統化除錯、測試先行、修 bug 要證明測試先紅後綠、完成前必驗證、請求程式審查；防止 AI 偷降標準過關、用官方文件查證、改完程式同步更新文件",
     "skills": [
       "superpowers/skills/brainstorming",
       "superpowers/skills/writing-plans",
@@ -74,7 +74,8 @@
       "superpowers/skills/verification-before-completion",
       "superpowers/skills/requesting-code-review",
       "community/skills/constraint-driven-development",
-      "community/skills/source-driven-development"
+      "community/skills/source-driven-development",
+      "community/skills/doc-maintenance"
     ]
   },
   "python": {
@@ -88,7 +89,7 @@
     ]
   },
   "visual": {
-    "desc": "視覺設計（社群精選）：介面設計與評審、去掉 AI 樣板感的設計方向、改造既有網頁、線框圖、線條插圖、動態架構圖、程式動畫、數學解說動畫、互動架構圖與流程圖、配色字型與 UX 規則查詢、把回答做成一頁圖解網頁",
+    "desc": "視覺設計（社群精選）：介面設計與評審、去掉 AI 樣板感的設計方向、改造既有網頁、線框圖、線條插圖、動態架構圖、程式動畫、數學解說動畫、互動架構圖與流程圖、配色字型與 UX 規則查詢、介面健檢、Anthropic 官方前端設計指引、把回答做成一頁圖解網頁",
     "skills": [
       "community/skills/oil-ui",
       "community/skills/hairline-create",
@@ -101,7 +102,8 @@
       "community/skills/archify",
       "community/skills/ui-ux-pro-max",
       "community/skills/ui-audit",
-      "community/skills/answer-me-with-html"
+      "community/skills/answer-me-with-html",
+      "community/skills/frontend-design"
     ]
   },
   "ai": {
