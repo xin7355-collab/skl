@@ -71,6 +71,8 @@ python3 /tmp/skl/xin-toolkit/skills/app-bootstrap/scripts/bootstrap_app.py updat
 只更新 `.claude/skills/.skl-vendor.json` 記錄的技能，不動 CLAUDE.md。
 安裝時會把每個技能的內容指紋記進 `.skl-vendor.json` 的 `hashes`；更新時發現 App 裡改過某個技能
 （指紋對不上）就**跳過不覆蓋**並列出，確定要換成 skl 版本才加 `--force`。舊版記錄沒有指紋的照舊覆蓋並補記。
+組合拆開時（例如 2026-12-07 visual 拆出 graphics），App 只要已經有拆出去的技能，更新會自動把新組合一起帶上並說明，
+免得那些技能留在 App 裡、再也沒人更新；拆分後才裝的 App 不受影響（規則在 `PACK_SPLITS`）。
 
 ## 自我測試
 

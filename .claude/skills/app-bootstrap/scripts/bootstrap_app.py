@@ -574,16 +574,43 @@ def install(target, pack_names, force=False, dry_run=False, write_claude_md=True
     return res, (1 if res["failed"] else 0)
 
 
+# 組合拆分：舊組合名 → 拆出去的新組合。App 的 manifest 只記得當初裝的組合名；拆分後 update 只更新
+# 留在舊組合裡的技能，拆出去的那些會留在 App 裡、再也不更新（install 不刪已裝的技能），沒有任何提示。
+# 所以 App 只要已經有任何一個拆出去的技能，update 就把新組合一起帶上；拆分後才裝舊組合的 App 不受影響。
+PACK_SPLITS = {"visual": ["graphics"]}  # 2026-12-07：visual 拆成 visual（介面設計）＋ graphics（插圖、圖解與動畫）
+
+
+def migrate_packs(pack_names, owned, packs, splits=PACK_SPLITS):
+    out = list(pack_names)
+    for old, news in splits.items():
+        if old not in out:
+            continue
+        for new in news:
+            if new in out or new not in packs:
+                continue
+            members = {os.path.basename(s.rstrip("/")) for s in packs[new]["skills"]}
+            if members & set(owned):
+                out.append(new)
+    return out
+
+
 def update(target, dry_run=False, source_root=REPO_ROOT, packs=None, scan=True, auditor=None,
            with_hook=True, force=False):
     m = _read_manifest(os.path.join(target, ".claude", "skills"))
     if not m:
         return {"error": "這個 repo 還沒用本工具裝過技能（找不到 .claude/skills/.skl-vendor.json），請先 install。"}, 2
+    packs = packs if packs is not None else load_packs()
+    recorded = m.get("packs", [])
+    names = migrate_packs(recorded, m.get("skills", []), packs)
     # force 只在使用者明確加 --force 時才覆蓋 App 裡手改過的技能
-    return install(target, m.get("packs", []), force=force, dry_run=dry_run,
-                   write_claude_md=False, source_root=source_root, packs=packs,
-                   extra_skills=m.get("extra_skills", []), scan=scan, auditor=auditor,
-                   with_hook=with_hook)
+    res, code = install(target, names, force=force, dry_run=dry_run,
+                        write_claude_md=False, source_root=source_root, packs=packs,
+                        extra_skills=m.get("extra_skills", []), scan=scan, auditor=auditor,
+                        with_hook=with_hook)
+    added = [p for p in names if p not in recorded]
+    if added and "notes" in res:
+        res["notes"].append(f"組合拆分：這個 App 原本裝的組合已拆開，因為已經有裡面的技能，一併更新 {', '.join(added)}")
+    return res, code
 
 
 def catalog_lines(source_root=REPO_ROOT):
@@ -716,6 +743,39 @@ def selftest():
 
         r, code = update(os.path.join(d, "src"), source_root=src, packs=fake)
         check(code == 2, "沒裝過就 update 會提示先 install")
+
+        # 組合拆分（visual → visual＋graphics）：舊 App 已有拆出去的技能要繼續更新；拆分後才裝的 App 不受影響
+        os.makedirs(os.path.join(src, "a/skills/gamma"))
+        with open(os.path.join(src, "a/skills/gamma", "SKILL.md"), "w") as f:
+            f.write("---\nname: gamma\ndescription: y\n---\n")
+        before = {"visual": {"desc": "", "skills": ["a/skills/alpha", "a/skills/gamma"]}}
+        after = {"visual": {"desc": "", "skills": ["a/skills/alpha"]},
+                 "graphics": {"desc": "", "skills": ["a/skills/gamma"]}}
+        check(migrate_packs(["visual"], ["gamma"], after) == ["visual", "graphics"], "拆分：有拆出去的技能就帶上新組合")
+        check(migrate_packs(["visual"], ["alpha"], after) == ["visual"], "拆分：沒有拆出去的技能就不帶")
+        check(migrate_packs(["core"], ["gamma"], after) == ["core"], "拆分：沒裝舊組合就不帶")
+        check(migrate_packs(["visual"], ["gamma"], before) == ["visual"], "拆分：來源還沒有新組合時不帶（不會變成不認識的組合）")
+        check(migrate_packs(["visual", "graphics"], ["gamma"], after) == ["visual", "graphics"], "拆分：已經有新組合不重複加")
+        old_app = os.path.join(d, "split_old")
+        os.makedirs(old_app)
+        install(old_app, ["visual"], source_root=src, packs=before, with_hook=False)
+        with open(os.path.join(src, "a/skills/gamma", "SKILL.md"), "a") as f:
+            f.write("新版\n")
+        r, code = update(old_app, source_root=src, packs=after, with_hook=False)
+        mo = _read_manifest(os.path.join(old_app, ".claude", "skills"))
+        with open(os.path.join(old_app, ".claude", "skills", "gamma", "SKILL.md")) as f:
+            gamma_new = "新版" in f.read()
+        check(code == 0 and "gamma" in r["updated"] and gamma_new and "graphics" in mo["packs"]
+              and any("組合拆分" in n for n in r["notes"]),
+              "拆分：舊 App 的 update 會繼續更新拆出去的技能，manifest 記上新組合並說明")
+        new_app = os.path.join(d, "split_new")
+        os.makedirs(new_app)
+        install(new_app, ["visual"], source_root=src, packs=after, with_hook=False)
+        r, code = update(new_app, source_root=src, packs=after, with_hook=False)
+        mn = _read_manifest(os.path.join(new_app, ".claude", "skills"))
+        check(code == 0 and "graphics" not in mn["packs"]
+              and not os.path.exists(os.path.join(new_app, ".claude", "skills", "gamma")),
+              "拆分：拆分後才裝 visual 的 App 不會被多裝 graphics")
 
 
         # 安全掃描

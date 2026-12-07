@@ -359,7 +359,7 @@ const AUTO_PROMPT = `從 ${REPO} 取得技能庫：${FETCH_CMD}\n` +
   `commit，並回報裝了哪些、為什麼。` + FOLLOW_UP;
 const UPDATE_PROMPT = `從 ${REPO} 用 app-bootstrap 把這個 repo 已安裝的技能更新到最新版（bootstrap_app.py update），回報更新了哪些，然後 commit。`;
 const UPDATE_CMD = `${FETCH_CMD} && python3 ${TOOL} update --target .`;
-// UI 健檢：多數 App 沒裝 visual 組合（12 個技能），所以只補裝 ui-audit 用到的 3 個，貼了就能跑。
+// UI 健檢：多數 App 沒裝 visual 組合（介面設計 7 個技能），所以只補裝 ui-audit 用到的 3 個，貼了就能跑。
 // 裝技能的守則是「裝完列方案就直接做」，但改版範圍要使用者選，所以明講這次不列方案、診斷完就停。
 // 報告要推上去：雲端對話閒置後容器會被回收，使用者隔天才選範圍時 Phase 2 會讀不到診斷報告。
 const UI_AUDIT_SKILLS = ["ui-audit", "ui-ux-pro-max", "design-taste-frontend"];
