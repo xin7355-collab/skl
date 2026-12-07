@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-16",
+ "checked_at": "2026-12-07",
  "vendors": [
   {
    "vendor": "Anthropic",
@@ -517,13 +517,38 @@
    "product": "Codex（ChatGPT）",
    "models": [
     {
-     "name": "GPT-6 Astra",
+     "name": "GPT-6.2 Astra",
+     "id": "gpt-6.2-astra",
+     "released": "2026-11-17",
+     "context": "Codex 內建目錄：context_window 272K、max_context_window 872K（openai/codex 官方模型清單）；API 上限約 1M（第三方整理）",
+     "price": "$8 / $40 每百萬 tokens；cached input $0.40（多家第三方整理 OpenAI 公告；比 GPT-6 Astra 便宜兩成）",
+     "tier": "hardest",
+     "legacy": false,
+     "best_for": [
+      "最困難的寫程式與專業工作",
+      "長時間代理任務、電腦操作"
+     ],
+     "strengths": [
+      "OpenAI 最強旗艦（Codex 描述：Our most capable model for complex coding and professional work）",
+      "價格比 GPT-6 Astra 低兩成，OpenAI 稱多項測驗進步且用更少 tokens（媒體轉述）"
+     ],
+     "benchmarks": [
+      {
+       "name": "Terminal-Bench 4.0（Vals，mini-SWE-agent）",
+       "score": "63.13%",
+       "source": "https://www.vals.ai/models/openai_gpt-6.2-astra",
+       "kind": "第三方"
+      }
+     ]
+    },
+    {
+     "name": "GPT-6 Astra（舊款，已由 GPT-6.2 Astra 取代）",
      "id": "gpt-6-astra",
      "released": "2026-09-03",
      "context": "API：約 1.05M tokens（最大輸出 128K，第三方整理）；Codex 內建目錄：context_window 272K、max_context_window 872K",
      "price": "$10 / $50 每百萬 tokens（第三方整理 OpenAI 公告；>272K 提示另有加價）",
-     "tier": "hardest",
-     "legacy": false,
+     "tier": "legacy",
+     "legacy": true,
      "best_for": [
       "最困難的寫程式與代理任務",
       "電腦操作自動化",
@@ -531,8 +556,7 @@
      ],
      "strengths": [
       "OpenAI 最強旗艦（Codex 描述：Frontier intelligence for the most demanding work）",
-      "電腦操作、瀏覽、軟體工程、資安",
-      "Codex CLI 未指定模型時的預設（第三方報導）"
+      "電腦操作、瀏覽、軟體工程、資安"
      ],
      "benchmarks": [
       {
@@ -604,13 +628,38 @@
      ]
     },
     {
-     "name": "GPT-6.1 Sol",
+     "name": "GPT-6.2 Sol",
+     "id": "gpt-6.2-sol",
+     "released": "2026-11-17",
+     "context": "Codex 內建目錄：context_window 500K、max_context_window 872K（openai/codex 官方模型清單）；API 上限約 1M（第三方整理）",
+     "price": "$2 / $10 每百萬 tokens；cached input $0.10（多家第三方整理 OpenAI 公告；與 GPT-6.1 Sol 同價）",
+     "tier": "daily",
+     "legacy": false,
+     "best_for": [
+      "日常寫程式主力（Codex 官方模型清單排第一、即預設選項）",
+      "大部分寫程式與日常工作"
+     ],
+     "strengths": [
+      "Codex 描述：Fast, go-to model for coding and everyday work",
+      "與 GPT-6.1 Sol 同價、OpenAI 稱職場知識工作測驗進步（媒體轉述）"
+     ],
+     "benchmarks": [
+      {
+       "name": "Terminal-Bench 4.0（Vals，mini-SWE-agent，max effort）",
+       "score": "60.61%",
+       "source": "https://www.vals.ai/models/openai_gpt-6.2-sol",
+       "kind": "第三方"
+      }
+     ]
+    },
+    {
+     "name": "GPT-6.1 Sol（舊款，已由 GPT-6.2 Sol 取代）",
      "id": "gpt-6.1-sol",
      "released": "2026-09-29",
      "context": "約 1.05M tokens（最大輸出 128K，第三方整理）",
      "price": "$2 / $10 每百萬 tokens；cached input $0.10（OpenAI 開發者帳號公告與媒體轉述）",
-     "tier": "daily",
-     "legacy": false,
+     "tier": "legacy",
+     "legacy": true,
      "best_for": [
       "日常寫程式主力（Codex CLI 0.161.0 起預設，第三方整理）",
       "大型重構、深入追查程式碼、長時間代理工作（OpenAI 描述）"
@@ -798,15 +847,15 @@
    "need": "日常大部分工作",
    "icon": "🧰",
    "claude": "Claude Opus 5.5",
-   "codex": "GPT-6.1 Sol",
+   "codex": "GPT-6.2 Sol",
    "why": "官方都定位為主力：能力強、價格適中"
   },
   {
    "need": "最難、最長的任務",
    "icon": "🧠",
    "claude": "Claude Fable 5.2",
-   "codex": "GPT-6 Astra",
-   "why": "各家最強旗艦，慢、貴，主力不夠時再升級（Fable 5.2 比 5.1 快最多 30%、便宜兩成）"
+   "codex": "GPT-6.2 Astra",
+   "why": "各家最強旗艦，慢、貴，主力不夠時再升級（Fable 5.2 比 5.1 快最多 30%、便宜兩成；GPT-6.2 Astra 比 GPT-6 Astra 便宜兩成）"
   },
   {
    "need": "又快又便宜、大量簡單工作",
@@ -820,7 +869,7 @@
    "icon": "⚖️",
    "claude": "Claude Sonnet 5.5",
    "codex": "GPT-6.1 Terra",
-   "why": "比旗艦便宜很多、速度快；Sonnet 5.5 多數基準接近 Opus 5.5；GPT-6.1 Terra 約 GPT-6.1 Sol 半價、OpenAI 稱快 3 倍以上（最難的寫程式仍用 Sol 或 Astra）"
+   "why": "比旗艦便宜很多、速度快；Sonnet 5.5 多數基準接近 Opus 5.5；GPT-6.1 Terra 約 GPT-6.2 Sol 半價、OpenAI 稱快 3 倍以上（最難的寫程式仍用 GPT-6.2 Sol 或 Astra）"
   }
  ],
  "charts": [
@@ -836,7 +885,7 @@
      66.4
     ],
     [
-     "GPT-6 Astra",
+     "GPT-6 Astra（舊款）",
      "OpenAI",
      57.9
     ],
@@ -884,7 +933,7 @@
      45.5
     ],
     [
-     "GPT-6 Astra",
+     "GPT-6 Astra（舊款）",
      "OpenAI",
      42.8
     ],
@@ -912,7 +961,7 @@
      42.5
     ],
     [
-     "GPT-6 Astra",
+     "GPT-6 Astra（舊款）",
      "OpenAI",
      41.4
     ],
@@ -940,7 +989,7 @@
      1588
     ],
     [
-     "GPT-6 Astra",
+     "GPT-6 Astra（舊款）",
      "OpenAI",
      1542
     ],
@@ -980,6 +1029,7 @@
   "2026-10-26 週檢：兩家都沒有新模型、退役或價格變動（platform.claude.com 模型總覽、退役頁；openai/codex 的 models.json 自 10-18 起未變）。Anthropic 10-21 推出 API 版本 2026-10-21：temperature、top_p、top_k 改為回 400 錯誤，新版 SDK 改用 Apache 2.0 授權；10-22 推出 Claude Models on Google Cloud（Anthropic 代管，含 Opus 5.5 快速模式）。Claude Sonnet 4.5 退役日 2026-11-30（9-30 公告，本表未列）。",
   "2026-11-02 週檢：OpenAI 10-26 推出 GPT-6.1 Terra（中階、主打電腦操作，$1/$5，Codex CLI 0.165.0 起加入模型清單；openai/codex 的 models.json 列 500K context），「速度和能力平衡」的 Codex 建議改為 Terra。Terra 的 Terminal-Bench 4.0 50.3% 是 OpenAI 公布、媒體轉述（openai.com 讀不到），測法與 Anthropic 對照表不同，未放進對照圖；OSWorld 2.1 各家說的子集不一致，未收錄。Anthropic 沒有新模型或退役（platform.claude.com 模型總覽、退役頁；Haiku 4.5、Sonnet 5、Opus 4.8 仍列 Active）；Haiku 4.5 10-29 起從 claude.ai Free／Pro／Max 的模型選單移除（Claude Code、Team／Enterprise、API 不受影響，support.claude.com 官方說明）；Claude Code 2.1.316 宣布 Opus 4.8 的快速模式 10-30 起停用、11-30 移除。",
   "2026-11-09 週檢：兩家都沒有新模型、退役或價格變動（platform.claude.com 模型總覽與退役頁；openai/codex 的 models.json 與上週相同，共 12 項）。官方退役頁另列 claude-mythos-5／claude-mythos-5-1 為 Active，但模型總覽的比較表沒有、也沒有公開價格，本站不列入；claude-sonnet-4-5-20250929 將於 2026-11-30 退役（官方退役頁，本站原本就沒列）。Codex CLI 0.167.0（11-05／06）只有功能更新、沒有新模型（第三方整理發行說明，GitHub 發行頁在本環境讀不到）。",
-  "2026-11-16 週檢：Anthropic 11-09 推出 Claude Fable 5.2（claude-fable-5-2；$8/$40、cache read $0.20、fast mode $16/$80、1M context、最大輸出 128K；官方模型總覽、定價頁、平台 release notes 與公告），Fable 5.1 改列舊款（官方退役頁仍為 Active，不早於 2027-09-01）。同日的 Claude Mythos 5.2 只開放給通過驗證計畫的組織，本站不列。Fable 5.2 的跑分全部取自官方公告表格；那張表沒有 Terminal-Bench 4.0 與 GDPval-AA，所以那兩張圖沒有 Fable 5.2。同一份公告裡 Opus 5.5 的 AutomationBench 是 42.5%（它自己的公告是 40.0%）、GPT-6 Astra 的 Terminal-Bench-Science 0.1 是 68.1%（Opus 5.5 公告對照表是 64.6%），測的時間不同，卡片保留原出處的數字、圖表只用同一張表。OpenAI 本週沒有新模型或退役（openai/codex 的 models.json 仍是 12 項，與上週相同）；Codex CLI 0.167.1、0.167.2、0.168.0（11-12）、0.169.0（11-13）只有功能更新（日期取自 GitHub 標籤；0.169.0 的內容來自搜尋摘要轉述的官方發行說明，並與 openai/codex 的提交紀錄核對；0.168.0 的發行說明在本環境讀不到）。"
+  "2026-11-16 週檢：Anthropic 11-09 推出 Claude Fable 5.2（claude-fable-5-2；$8/$40、cache read $0.20、fast mode $16/$80、1M context、最大輸出 128K；官方模型總覽、定價頁、平台 release notes 與公告），Fable 5.1 改列舊款（官方退役頁仍為 Active，不早於 2027-09-01）。同日的 Claude Mythos 5.2 只開放給通過驗證計畫的組織，本站不列。Fable 5.2 的跑分全部取自官方公告表格；那張表沒有 Terminal-Bench 4.0 與 GDPval-AA，所以那兩張圖沒有 Fable 5.2。同一份公告裡 Opus 5.5 的 AutomationBench 是 42.5%（它自己的公告是 40.0%）、GPT-6 Astra 的 Terminal-Bench-Science 0.1 是 68.1%（Opus 5.5 公告對照表是 64.6%），測的時間不同，卡片保留原出處的數字、圖表只用同一張表。OpenAI 本週沒有新模型或退役（openai/codex 的 models.json 仍是 12 項，與上週相同）；Codex CLI 0.167.1、0.167.2、0.168.0（11-12）、0.169.0（11-13）只有功能更新（日期取自 GitHub 標籤；0.169.0 的內容來自搜尋摘要轉述的官方發行說明，並與 openai/codex 的提交紀錄核對；0.168.0 的發行說明在本環境讀不到）。",
+  "2026-12-07 週檢（補做 11-23、11-30 兩週）：OpenAI 11-17 推出 GPT-6.2 Astra 與 GPT-6.2 Sol（openai/codex 官方模型清單已列，Sol 排第一＝Codex 預設；Sol 預設 context 500K、Astra 272K，上限都是 872K），GPT-6 Astra、GPT-6.1 Sol 改列舊款（仍可選）。價格（Astra $8/$40、cached $0.40；Sol $2/$10、cached $0.10）與 OpenAI 公布的跑分只有第三方轉述，openai.com 在本環境連不到、未讀到原文；本站只收 Vals 的 Terminal-Bench 4.0（mini-SWE-agent 測法，與 Anthropic 對照表測法不同，不放進對照圖）。Anthropic 沒有新模型或價格變動（platform.claude.com 模型總覽、退役頁）；claude-sonnet-4-5 已於 11-30 退役、claude-opus-4-5 宣布 2027-01-22 退役、Opus 4.8 的 fast mode 已於 11-30 移除（官方 release notes；這三款本站原本就沒列）。"
  ]
 }

@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-16",
+ "checked_at": "2026-12-07",
  "products": [
   {
    "product": "Claude Code",
@@ -334,6 +334,39 @@
      "mobile": false,
      "new": true,
      "url": "https://code.claude.com/docs/en/code-mode"
+    },
+    {
+     "name": "技能可以丟到背景跑",
+     "icon": "🏃",
+     "zh": "Claude Code 2.1.337 起：在雲端、電腦版與 Remote Control 的工作階段裡，正在跑的技能可以按「Run in background」改到背景執行，你可以繼續跟 Claude 講別的事；技能的設定寫 background: false 就會留在對話裡跑。",
+     "how": "📱 在 claude.ai/code 的工作階段裡，技能開始跑之後點「Run in background」。",
+     "when": "技能要跑很久（例如整理大量檔案），又想同時交代別的事時",
+     "level": "進階",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "/code-review 照 REVIEW.md 審",
+     "icon": "📋",
+     "zh": "Claude Code 2.1.333 起，本機的 /code-review 會照 repo 根目錄（預設分支上）的 REVIEW.md 審查；2.1.334（2026-12-01）起，資料夾裡的 REVIEW.md 也會套用到那個資料夾的改動。可以把「這個專案特別要檢查什麼」寫在 REVIEW.md。",
+     "how": "📱 跟 Claude 說「幫我寫一份 REVIEW.md，列出審查時要特別檢查的事」，之後輸入 /code-review 就會照著審。",
+     "when": "每次審查都想檢查同幾件事（例如金鑰不能寫死、要有逾時）時",
+     "level": "進階",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "手機叫電腦開工不用選資料夾",
+     "icon": "📲",
+     "zh": "Claude 電腦版 18.35363（2026-12-04）新增設定「Sessions with no folder」：打開後，可以從手機或 claude.ai 叫你的電腦開 Remote Control 工作階段，不必先選資料夾。預設關閉。",
+     "how": "在電腦的 Claude App：Settings → Claude Code → Remote Control，打開「Sessions with no folder」；之後在手機的 Claude App 就能直接開工作階段到那台電腦。",
+     "when": "人在外面、想叫家裡電腦做一件不屬於任何專案的小事時",
+     "level": "進階",
+     "mobile": null,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
     }
    ]
   },
@@ -624,7 +657,7 @@
      "when": "日常寫程式都適用；最難的任務再改用 GPT-6 Astra",
      "level": "入門",
      "mobile": true,
-     "new": true,
+     "new": false,
      "url": "https://learn.chatgpt.com/codex/changelog"
     },
     {
@@ -692,6 +725,28 @@
      "mobile": false,
      "new": true,
      "url": "https://github.com/openai/codex/releases/tag/rust-v0.169.0"
+    },
+    {
+     "name": "GPT-6.2 Sol／Astra（新模型、新預設）",
+     "icon": "🆕",
+     "zh": "OpenAI 2026-11-17 推出 GPT-6.2 Sol 與 GPT-6.2 Astra。Codex 官方模型清單把 GPT-6.2 Sol 排第一（＝預設，描述是「寫程式與日常工作的主力」，預設 context 500K），GPT-6.2 Astra 是最強旗艦（預設 context 272K）。價格據第三方整理：Sol 與 6.1 同價，Astra 比 GPT-6 Astra 便宜兩成。",
+     "how": "📱 手機 ChatGPT App 的 Codex 會自動用新預設；電腦上的 Codex CLI 更新後輸入 /model 可切換 Sol 或 Astra。",
+     "when": "日常寫程式用 Sol；最難、最長的任務改用 Astra",
+     "level": "入門",
+     "mobile": true,
+     "new": true,
+     "url": "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json"
+    },
+    {
+     "name": "對話分叉＋斜線指令補完",
+     "icon": "🌿",
+     "zh": "Codex App 2026-11-17 起可以把對話「分叉」成新對話，Git 專案還能分叉到新的 worktree，原本的對話不受影響；Codex CLI 0.172.0（11-24）起斜線指令的參數可以按 Tab 補完，Shift+↑／↓ 可在任務群組間跳（官方 changelog 經搜尋摘要轉述，openai.com 在本環境讀不到原文）。",
+     "how": "電腦上的 Codex App 或 Codex CLI 功能，手機上沒有；更新到最新版即可。",
+     "when": "想試另一種做法、又不想弄亂原本對話時",
+     "level": "進階",
+     "mobile": false,
+     "new": true,
+     "url": "https://developers.openai.com/codex/changelog"
     }
    ]
   },
@@ -876,6 +931,39 @@
      "when": "請 Cowork 改程式、想直接推上 GitHub 卻失敗時",
      "level": "進階",
      "mobile": null,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "任務進行中 Claude 會傳訊息給你",
+     "icon": "💬",
+     "zh": "Claude 電腦版 2026-11-19／20 的發行說明：在支援的模型上，Cowork 任務做到一半時，Claude 可以先傳訊息告訴你進度或發現，不用等整個任務做完。",
+     "how": "照常交辦 Cowork 任務；中途的訊息會出現在任務對話裡。",
+     "when": "任務很長、想知道做到哪了時",
+     "level": "入門",
+     "mobile": null,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "資料夾改名或搬家不用重連",
+     "icon": "📁",
+     "zh": "Claude 電腦版 2026-11-17 的發行說明（Cowork 部分）：在 macOS 上，連到雲端任務的資料夾改名或搬位置時，會問你要不要保持連線，不必重新連一次。",
+     "how": "在 Mac 上改名或搬資料夾後，出現提示時按保持連線。",
+     "when": "整理電腦檔案、又有 Cowork 任務在用那個資料夾時",
+     "level": "入門",
+     "mobile": false,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "把 Artifact 裝成 App（beta）",
+     "icon": "🧩",
+     "zh": "Claude 電腦版 2026-12-01 起（macOS、Windows）：Claude 做的互動網頁（Artifact）可以安裝成有自己視窗和圖示的 App。Enterprise 方案要先由擁有者開啟。",
+     "how": "在電腦版 Claude 打開 Artifact，選安裝成 App；手機上沒有這個功能。",
+     "when": "Claude 幫你做的小工具（計算機、清單）想像一般 App 一樣常用時",
+     "level": "入門",
+     "mobile": false,
      "new": true,
      "url": "https://claude.com/docs/cowork/changelog"
     }
