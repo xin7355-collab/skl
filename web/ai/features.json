@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07",
+ "checked_at": "2026-12-14",
  "products": [
   {
    "product": "Claude Code",
@@ -206,7 +206,7 @@
     {
      "name": "Fast mode（快速模式）",
      "icon": "🏎️",
-     "zh": "用同一個模型但回得更快（最多約 2.5 倍），費用較高；Opus 5.5 的快速模式 2026-10-15 起在 API 正式提供，Claude Code 裡仍標研究預覽。Opus 4.8 的快速模式 2026-10-30 起停用、11-30 移除，之後要快速模式請改用 Opus 5.5（官方 changelog 2.1.316）。 Fable 5.2 也有快速模式（$16 / $80 每百萬 tokens，2026-11-09 起；官方公告）。",
+     "zh": "用同一個模型但回得更快（最多約 2.5 倍），費用較高；Opus 5.5 的快速模式 2026-10-15 起在 API 正式提供，Claude Code 裡仍標研究預覽。Opus 4.8 的快速模式 2026-10-30 起停用、11-30 移除，之後要快速模式請改用 Opus 5.5（官方 changelog 2.1.316）。 Fable 5.2 也有快速模式（$16 / $80 每百萬 tokens，2026-11-09 起；官方公告）。 Claude Code 2.1.345 起，訂閱方案開著快速模式時，啟動和 /fast 會提醒：快速模式用的是額外的用量額度（usage credits）。",
      "how": "電腦版輸入 /fast 切換。",
      "when": "趕時間、互動很多的時候",
      "level": "進階",
@@ -367,6 +367,28 @@
      "mobile": null,
      "new": true,
      "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "手機看指令即時輸出",
+     "icon": "📺",
+     "zh": "Claude Code 2.1.339 起，Remote Control 工作階段裡正在跑的指令（例如測試、建置）可以按「View live output」看即時輸出，不用等跑完。",
+     "how": "📱 在手機 Claude App 打開連到電腦的 Remote Control 工作階段 → 點正在跑的指令 → View live output。",
+     "when": "在外面用手機盯電腦上跑很久的測試或建置時",
+     "level": "進階",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "工作流中斷可以接著跑",
+     "icon": "⏯️",
+     "zh": "Claude Code 2.1.345 起，失敗或被你停掉的 Workflow 可以接著跑：已經做完的代理人不會重跑，省時間也省用量。",
+     "how": "輸入 /workflows → 選那個工作流 → 按 p 接續。",
+     "when": "多代理人工作流跑到一半出錯或被中斷時",
+     "level": "進階",
+     "mobile": null,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
     }
    ]
   },
@@ -747,6 +769,17 @@
      "mobile": false,
      "new": true,
      "url": "https://developers.openai.com/codex/changelog"
+    },
+    {
+     "name": "GPT-6.3 Astra＋persistent 模式",
+     "icon": "🆕",
+     "zh": "OpenAI 2026-12-11 推出 GPT-6.3 Astra，Codex 官方模型清單把它排第一（描述：最強、最懂你意思的模型），GPT-6.2 Astra 改為上一代。新增推理強度 persistent，專門讓它持續做很久的長任務。價格據第三方整理與 6.2 Astra 相同。",
+     "how": "📱 ChatGPT App 的 Codex 選模型時選 GPT-6.3 Astra；電腦上的 Codex CLI 更新後用 /model 切換，推理強度可選 persistent。",
+     "when": "最難、最長的寫程式任務；日常小改動用 GPT-6.2 Sol 比較省",
+     "level": "入門",
+     "mobile": true,
+     "new": true,
+     "url": "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json"
     }
    ]
   },
@@ -963,6 +996,17 @@
      "how": "在電腦版 Claude 打開 Artifact，選安裝成 App；手機上沒有這個功能。",
      "when": "Claude 幫你做的小工具（計算機、清單）想像一般 App 一樣常用時",
      "level": "入門",
+     "mobile": false,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "Cowork 磁碟滿了怎麼清",
+     "icon": "🧹",
+     "zh": "Claude 電腦版 2026-12-08 的發行說明：Cowork 工作區的磁碟滿了以後，指令會一直失敗；現在可以用「Free Up Cowork Disk Space」清空間，也能刪掉舊任務留下的工作檔。",
+     "how": "電腦版 Claude 選單：Help → Troubleshooting → Free Up Cowork Disk Space；手機上沒有這個選項。",
+     "when": "Cowork 任務一直失敗、出現磁碟空間不足時",
+     "level": "進階",
      "mobile": false,
      "new": true,
      "url": "https://claude.com/docs/cowork/changelog"
