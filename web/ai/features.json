@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14",
+ "checked_at": "2026-12-21",
  "products": [
   {
    "product": "Claude Code",
@@ -349,7 +349,7 @@
     {
      "name": "/code-review 照 REVIEW.md 審",
      "icon": "📋",
-     "zh": "Claude Code 2.1.333 起，本機的 /code-review 會照 repo 根目錄（預設分支上）的 REVIEW.md 審查；2.1.334（2026-12-01）起，資料夾裡的 REVIEW.md 也會套用到那個資料夾的改動。可以把「這個專案特別要檢查什麼」寫在 REVIEW.md。",
+     "zh": "Claude Code 2.1.333 起，本機的 /code-review 會照 repo 根目錄（預設分支上）的 REVIEW.md 審查；2.1.334（2026-12-01）起，資料夾裡的 REVIEW.md 也會套用到那個資料夾的改動。可以把「這個專案特別要檢查什麼」寫在 REVIEW.md。 2.1.352 起多了 /code-review --stack：一次審一串疊在一起的分支，問題按分支分組。",
      "how": "📱 跟 Claude 說「幫我寫一份 REVIEW.md，列出審查時要特別檢查的事」，之後輸入 /code-review 就會照著審。",
      "when": "每次審查都想檢查同幾件事（例如金鑰不能寫死、要有逾時）時",
      "level": "進階",
@@ -387,6 +387,39 @@
      "when": "多代理人工作流跑到一半出錯或被中斷時",
      "level": "進階",
      "mobile": null,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "刪除防呆（不會刪掉整個家目錄）",
+     "icon": "🧯",
+     "zh": "Claude Code 2.1.347 起，在 macOS、Linux、WSL 上，就算寫在腳本裡，rm 要刪你的家目錄、整顆磁碟或系統最上層資料夾都會被擋下來。",
+     "how": "不用設定，更新到 2.1.347 以上就有；雲端工作階段（claude.ai/code）會自動用新版。",
+     "when": "放手讓 Claude 自動做事、又怕一個指令刪光東西時",
+     "level": "入門",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "自動模式擋下的動作可以直接放行",
+     "icon": "✅",
+     "zh": "Claude Code 2.1.347 起，auto 模式擋下某個動作、Claude 因此停下來時，會跳出提示讓你決定放行一次或一律允許，不用自己去改權限設定。",
+     "how": "📱 Claude 停下來時，在提示上選「允許一次」或「一律允許」；電腦終端機可按 ctrl+x o（一次）或 ctrl+x y（一律）。",
+     "when": "用 auto 模式時，Claude 說某個指令被擋、做不下去時",
+     "level": "進階",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "連接器中途要登入會跳提示",
+     "icon": "🔑",
+     "zh": "Claude Code 2.1.349 起，MCP 伺服器或 claude.ai 連接器在工具呼叫途中要求登入時，會直接跳出登入提示，不會只回一個錯誤。",
+     "how": "📱 看到登入提示就點進去登入，回來後 Claude 會繼續。",
+     "when": "用 Gmail、日曆等連接器，登入過期時",
+     "level": "入門",
+     "mobile": true,
      "new": true,
      "url": "https://code.claude.com/docs/en/changelog"
     }
@@ -1007,6 +1040,17 @@
      "how": "電腦版 Claude 選單：Help → Troubleshooting → Free Up Cowork Disk Space；手機上沒有這個選項。",
      "when": "Cowork 任務一直失敗、出現磁碟空間不足時",
      "level": "進階",
+     "mobile": false,
+     "new": true,
+     "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "被中斷的任務會自動接續",
+     "icon": "🔁",
+     "zh": "Claude 電腦版 2026-12-17 的發行說明：在你電腦上跑的任務和排程，如果在 24 小時內因為關閉 App、更新或當機被中斷，下次打開 Claude 或點開那個任務時會自動接著做。真的要結束就按 Stop。",
+     "how": "不用設定；不想讓它繼續就打開那個任務按 Stop。",
+     "when": "電腦更新或當機後，擔心做到一半的任務白做時",
+     "level": "入門",
      "mobile": false,
      "new": true,
      "url": "https://claude.com/docs/cowork/changelog"
