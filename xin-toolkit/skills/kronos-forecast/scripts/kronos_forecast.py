@@ -97,6 +97,12 @@ def load_rows(path):
     return rows
 
 
+def anchored(day1_pct, max_day1):
+    """模型有沒有接住現價:第一天預測中位的漲跌超過市場一天最大幅度(台股 10%)= 起點就錯了,整份分佈不可用。
+    max_day1 <= 0 = 不檢查(沒有漲跌停的市場自己調大或關掉)。"""
+    return max_day1 <= 0 or abs(day1_pct) <= max_day1
+
+
 def seed_of(sym, asof):
     return int(hashlib.sha256(f'{sym}|{asof}'.encode()).hexdigest()[:8], 16)
 
@@ -178,6 +184,7 @@ def run(a):
         last = float(df['close'].iloc[-1])
         rets = {h: [float(p['close'].iloc[h - 1]) / last - 1 for p in preds] for h in HZ if h <= a.pred}
         item = {'s': sym, 'd': asof, 'lc': last, 'n': len(df), **summarize(rets)}
+        item['ok'] = anchored(item['q'][HZ[0]][2], a.max_day1)
         res.append(item)
         if k < 3 or (k + 1) % 20 == 0:
             print(f'  {k + 1}/{len(pairs)} {sym} {asof} {time.time() - t1:.1f}s(平均 {(time.time() - t0) / (k + 1):.1f}s/組)', flush=True)
@@ -185,6 +192,7 @@ def run(a):
     meta = {'weights': meta_rev, 'upstream': UPSTREAM_SHA, 'samples': a.samples, 'lookback': a.lookback, 'pred': a.pred,
             'T': 1.0, 'top_p': 0.9, 'torch': torch.__version__, 'threads': torch.get_num_threads(), 'shard': a.shard,
             'sec_per_pair': round((time.time() - t0) / max(1, len(res)), 2), 'n': len(res), 'skipped': skipped,
+            'max_day1': a.max_day1, 'n_unusable': sum(not r['ok'] for r in res),
             'note': '模型抽樣的分佈,未經驗證時不是目標價、不是勝率'}
     with open(a.out, 'w', encoding='utf-8') as fh:
         json.dump({'meta': meta, 'res': res}, fh, ensure_ascii=False)
@@ -192,6 +200,9 @@ def run(a):
     print(f'略過 {len(skipped)} 組', flush=True)
     if not a.pairs and res:
         r = res[0]
+        if not r['ok']:
+            print(f'  ⛔ 這次不可用:模型第一天就預測 {r["q"][HZ[0]][2]:+.1f}%(超過一天最大 {a.max_day1:g}%)= 沒接住現價,不要看它的範圍')
+            return
         for h, v in r['q'].items():
             print(f'  抱 {h} 天:{a.samples} 條路徑的中間一半 {v[1]:+.1f}% ~ {v[3]:+.1f}%,八成 {v[0]:+.1f}% ~ {v[4]:+.1f}%(未驗證,僅供參考)')
 
@@ -217,6 +228,7 @@ def selftest():
     ok('④ 交易日:日曆有的用日曆(跳元旦),不夠的跳週末', fd == ['2027-01-04', '2027-01-05', '2027-01-06'], fd)
     ok('④b 沒給日曆:週五之後接週一', future_days([], '2026-12-25', 2) == ['2026-12-28', '2026-12-29'], future_days([], '2026-12-25', 2))
     ok('⑤ 同一組固定種子、不同組不同', seed_of('2330', '2026-01-02') == seed_of('2330', '2026-01-02') != seed_of('2330', '2026-01-05'))
+    ok('⑥ 接住現價:第一天 −3% 可用、−33% 不可用(決定性對照:關掉檢查就放行)', anchored(-3, 10) and not anchored(-33, 10) and anchored(-33, 0))
     print('\n' + ('❌ SELFTEST_FAIL ' + str(len(bad)) if bad else '✅ SELFTEST_PASS'))
     return 1 if bad else 0
 
@@ -240,6 +252,7 @@ def main():
     ap.add_argument('--samples', type=int, default=30)
     ap.add_argument('--lookback', type=int, default=400)
     ap.add_argument('--pred', type=int, default=20)
+    ap.add_argument('--max-day1', type=float, default=10.0, help='第一天預測中位超過這個 %% 就標不可用(台股 10;0 = 不檢查)')
     ap.add_argument('--shard', default='0/1')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--out', required=True)
