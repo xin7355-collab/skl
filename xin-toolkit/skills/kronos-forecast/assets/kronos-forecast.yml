@@ -1,0 +1,35 @@
+# 範本:放到 App repo 的 .github/workflows/。手動執行;只讀資料,結果放在該次執行的附件。
+# 需要 repo 裡有 data/{代號}.json(格式見 SKILL.md)與這支 kronos_forecast.py(路徑照你放的位置改)。
+name: Kronos 預測(實驗用)
+
+"on":
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: 股票代號
+        default: "2330"
+
+permissions:
+  contents: read
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 裝套件
+        run: |
+          pip install -q torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy==2.2.6 pandas==2.2.2 einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm==4.67.1
+      - name: 預測
+        env:
+          SYMBOL: ${{ inputs.symbol }}
+        run: python3 scripts/kronos_forecast.py --data data --symbol "$SYMBOL" --out out.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kronos-forecast
+          path: out.json

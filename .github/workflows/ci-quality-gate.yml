@@ -108,6 +108,7 @@ jobs:
           python3 ops/skill_eval.py selftest
           python3 web/check_guides.py
           python3 xin-toolkit/skills/tw-stock/scripts/tw_stock_fetch.py selftest
+          python3 xin-toolkit/skills/kronos-forecast/scripts/kronos_forecast.py selftest
           # --strict：找不到兩個語言共用的 router_cases.json 就算失敗（不然檔案被改名或刪掉時，共用案例會默默沒跑）
           python3 xin-toolkit/skills/ai-model-router/scripts/model_router.py selftest --strict
           node xin-toolkit/skills/ai-model-router/assets/model_router.js selftest --strict

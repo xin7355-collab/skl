@@ -465,6 +465,7 @@
  "xin-toolkit/skills/auto-video-edit": "全自動剪影片：去掉沒講話的空白、挑精華剪成指定長度、做直式短影音；手機上傳到 GitHub 草稿就會自動剪好傳回",
  "xin-toolkit/skills/file-intake": "把你上傳的檔案（zip、規格、程式）做成新技能、可用的網頁 App，或整合進既有 App，含安全掃描與驗證",
  "xin-toolkit/skills/tw-stock": "用證交所與櫃買中心官方資料，每天收集台股行情、估值、月營收，並做有出處的個股分析（非投資建議）",
+ "xin-toolkit/skills/kronos-forecast": "用開源 K 線模型 Kronos 抽多條路徑看股價大概落在哪（分佈、實驗用、未驗證；不給買賣訊號）。",
  "xin-toolkit/skills/web-to-markdown": "把網頁轉成乾淨的 Markdown 給 AI 讀或存進 App，只用 Python 內建模組、GitHub Actions 免費排程；遵守 robots.txt、限流與重試（firecrawl 的免費替代）。",
  "community/skills/chinese-novelist": "中文長篇小說：先用幾輪選擇題定好題材、主角與衝突，自動產生大綱與人物檔案，再逐章寫完整部小說（每章三千字以上），可中斷後續寫；附字數檢查腳本。技能內文為簡體。",
  "community/skills/short-drama": "AI 短劇／漫劇專案總入口：建立或接續專案資料夾、判斷下一步該交給哪個 short-drama 技能，附只在本機看的進度儀表板（手機看不到）。技能內文為簡體。",

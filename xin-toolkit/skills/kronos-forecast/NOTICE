@@ -1,0 +1,8 @@
+kronos-forecast(skl 技能庫,MIT)
+
+本資料夾的程式為自行撰寫,沒有複製其他 Kronos 包裝技能的程式碼。
+
+執行時會下載並使用:
+  Kronos — https://github.com/shiyu-coder/Kronos (commit 67b630e)
+  Copyright (c) 2025 ShiYu,MIT License
+  模型權重:Hugging Face NeoQuasar/Kronos-small、NeoQuasar/Kronos-Tokenizer-base(授權以模型卡為準)
