@@ -1,18 +1,94 @@
 {
- "checked_at": "2026-12-21",
+ "checked_at": "2026-12-28",
  "vendors": [
   {
    "vendor": "Anthropic",
    "product": "Claude（Claude Code）",
    "models": [
     {
-     "name": "Claude Opus 5.5",
+     "name": "Claude Opus 5.6",
+     "id": "claude-opus-5-6",
+     "released": "2026-12-21",
+     "context": "1M tokens（最大輸出 128K）；知識截止 2026-10",
+     "price": "$4 / $20 每百萬 tokens（與 Opus 5.5 同價）；cache read $0.20；fast mode $8 / $40，目前只在 Google Cloud 提供、Claude API 即將推出（官方定價頁與公告）",
+     "tier": "daily",
+     "legacy": false,
+     "best_for": [
+      "長時間代理式寫程式與知識工作",
+      "前端網頁、資料視覺化、讀密集圖表與文件",
+      "3D 模型、模擬、用程式做圖片與影片"
+     ],
+     "strengths": [
+      "官方建議大多數工作先用它（模型總覽）",
+      "比 Opus 5.5 更仔細查證、視覺與空間能力大幅進步",
+      "預設 effort 為 medium，思考一律開啟（關掉會回錯誤）",
+      "需 30 天資料保留（ZDR 組織需另行確認）；生物、資安、密碼學等高風險請求可能被轉給較早的模型"
+     ],
+     "benchmarks": [
+      {
+       "name": "Terminal-Bench 4.1",
+       "score": "73.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main",
+       "score": "57.6%（Xhigh effort）",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "Terminal-Bench-Science 0.1",
+       "score": "79.3%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "Harvey LAB 2.0（法律，Elo）",
+       "score": "2219",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AA Intelligence Index v5.1",
+       "score": "65（Max effort）",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AutomationBench 1.5",
+       "score": "63.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "HealthBench Professional（AA, raw）",
+       "score": "76.7%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "BenchCAD 2.1（with tools）",
+       "score": "91.4%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "RoboDojo Sim",
+       "score": "82.2%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      }
+     ]
+    },
+    {
+     "name": "Claude Opus 5.5（舊款）",
      "id": "claude-opus-5-5",
      "released": "2026-09-22",
      "context": "1M tokens（最大輸出 128K）",
      "price": "$4 / $20 每百萬 tokens（輸入/輸出）；cache read $0.20；fast mode $8 / $40（fast mode 2026-10-15 起在 API 正式提供，不必申請；官方 release notes）",
-     "tier": "daily",
-     "legacy": false,
+     "tier": "legacy",
+     "legacy": true,
      "best_for": [
       "代理式寫程式、終端機任務",
       "大型程式碼遷移與稽核",
@@ -20,7 +96,6 @@
       "財務分析、商務流程自動化"
      ],
      "strengths": [
-      "官方建議大多數工作先用它",
       "長時間代理式寫程式與知識工作",
       "價格是 Fable 5.2 的一半，多項代理基準反超 Fable 5.1",
       "預設 effort 為 medium，思考無法關閉"
@@ -109,6 +184,24 @@
        "score": "65.8%",
        "source": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
        "kind": "OpenAI 對照表"
+      },
+      {
+       "name": "Terminal-Bench 4.1（Opus 5.6 公告對照）",
+       "score": "69.2%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main（Opus 5.6 公告對照）",
+       "score": "47.3%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AutomationBench 1.5（Opus 5.6 公告對照）",
+       "score": "27.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
       }
      ]
     },
@@ -210,6 +303,24 @@
        "score": "65.8%",
        "source": "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
        "kind": "OpenAI 對照表"
+      },
+      {
+       "name": "Terminal-Bench 4.1（Opus 5.6 公告對照）",
+       "score": "68.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main（Opus 5.6 公告對照）",
+       "score": "50.2%（Xhigh effort）",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AutomationBench 1.5（Opus 5.6 公告對照）",
+       "score": "45.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
       }
      ]
     },
@@ -303,13 +414,81 @@
      ]
     },
     {
-     "name": "Claude Sonnet 5.5",
+     "name": "Claude Sonnet 5.6",
+     "id": "claude-sonnet-5-6",
+     "released": "2026-12-21",
+     "context": "1M tokens（最大輸出 128K）；知識截止 2026-10",
+     "price": "$2 / $10 每百萬 tokens（與 Sonnet 5.5 同價）；cache read $0.10（官方定價頁）",
+     "tier": "balanced",
+     "legacy": false,
+     "best_for": [
+      "範圍明確的寫程式、代理與企業工作",
+      "大量重複的檢查工作（收件匣、試算表、文件稽核）"
+     ],
+     "strengths": [
+      "官方定位：速度與智慧的最佳組合；claude.ai 免費方案的新預設模型",
+      "價格是 Opus 5.6 的一半",
+      "預設 effort 為 medium，思考一律開啟；在 Claude Code 預設用量約比 5.5 多 10%，可把 effort 調成 low 省錢"
+     ],
+     "benchmarks": [
+      {
+       "name": "Terminal-Bench 4.1",
+       "score": "67.9%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main",
+       "score": "52.1%（Xhigh effort）",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "Terminal-Bench-Science 0.1",
+       "score": "74.9%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "Harvey LAB 2.0（法律，Elo）",
+       "score": "2109",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AA Intelligence Index v5.1",
+       "score": "59",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AutomationBench 1.5",
+       "score": "50.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "HealthBench Professional（AA, raw）",
+       "score": "76.1%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "BenchCAD 2.1（with tools）",
+       "score": "82.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      }
+     ]
+    },
+    {
+     "name": "Claude Sonnet 5.5（舊款）",
      "id": "claude-sonnet-5-5",
      "released": "2026-09-28",
      "context": "1M tokens（最大輸出 128K）",
      "price": "$2 / $10 每百萬 tokens；cache read $0.10（2026-10-07 起由 $0.20 調降，官方定價頁）",
-     "tier": "balanced",
-     "legacy": false,
+     "tier": "legacy",
+     "legacy": true,
      "best_for": [
       "範圍明確的日常工作",
       "修 bug",
@@ -367,6 +546,24 @@
        "name": "Chartography（no tools）",
        "score": "61.6%",
        "source": "https://www.anthropic.com/claude-sonnet-5-5",
+       "kind": "官方"
+      },
+      {
+       "name": "Terminal-Bench 4.1（Sonnet 5.6 公告對照）",
+       "score": "68.8%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main（Sonnet 5.6 公告對照）",
+       "score": "42.2%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "官方"
+      },
+      {
+       "name": "AutomationBench 1.5（Sonnet 5.6 公告對照）",
+       "score": "35.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
        "kind": "官方"
       }
      ]
@@ -563,6 +760,18 @@
        "score": "71.72%",
        "source": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
        "kind": "第三方"
+      },
+      {
+       "name": "FrontierCode 2.0 Main（Anthropic 對照表）",
+       "score": "44.1%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "Anthropic 對照表"
+      },
+      {
+       "name": "AutomationBench 1.5（Anthropic 對照表）",
+       "score": "45.0%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "Anthropic 對照表"
       }
      ]
     },
@@ -705,6 +914,18 @@
        "score": "60.61%",
        "source": "https://www.vals.ai/models/openai_gpt-6.2-sol",
        "kind": "第三方"
+      },
+      {
+       "name": "Terminal-Bench 4.1（Anthropic 對照表）",
+       "score": "61.5%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "Anthropic 對照表"
+      },
+      {
+       "name": "FrontierCode 2.0 Main（Anthropic 對照表）",
+       "score": "43.8%",
+       "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+       "kind": "Anthropic 對照表"
       }
      ]
     },
@@ -902,7 +1123,7 @@
   {
    "need": "日常大部分工作",
    "icon": "🧰",
-   "claude": "Claude Opus 5.5",
+   "claude": "Claude Opus 5.6",
    "codex": "GPT-6.2 Sol",
    "why": "官方都定位為主力：能力強、價格適中"
   },
@@ -911,7 +1132,7 @@
    "icon": "🧠",
    "claude": "Claude Fable 5.2",
    "codex": "GPT-6.3 Astra",
-   "why": "各家最強旗艦，慢、貴，主力不夠時再升級（Fable 5.2 比 5.1 快最多 30%、便宜兩成；GPT-6.3 Astra 與 6.2 同價、OpenAI 稱快約 25%）"
+   "why": "各家最強旗艦，慢、貴，主力不夠時再升級（GPT-6.3 Astra 與 6.2 同價、OpenAI 稱快約 25%）"
   },
   {
    "need": "又快又便宜、大量簡單工作",
@@ -923,9 +1144,9 @@
   {
    "need": "速度和能力平衡",
    "icon": "⚖️",
-   "claude": "Claude Sonnet 5.5",
+   "claude": "Claude Sonnet 5.6",
    "codex": "GPT-6.1 Terra",
-   "why": "比旗艦便宜很多、速度快；Sonnet 5.5 多數基準接近 Opus 5.5；GPT-6.1 Terra 約 GPT-6.2 Sol 半價、OpenAI 稱快 3 倍以上（最難的寫程式仍用 GPT-6.2 Sol 或 Astra）"
+   "why": "比旗艦便宜很多、速度快；Sonnet 5.6 價格是 Opus 5.6 一半、多項基準接近；GPT-6.1 Terra 約 GPT-6.2 Sol 半價、OpenAI 稱快 3 倍以上（最難的寫程式仍用 GPT-6.2 Sol 或 Astra）"
   }
  ],
  "charts": [
@@ -936,7 +1157,7 @@
    "note": "同一張表：Anthropic 在 Opus 5.5 公告中的對照（OpenAI 分數由 Anthropic 測得）；Fable 5.1 來自其官方公告。 Sonnet 5.5 來自其官方公告（同測驗同版本）。 Haiku 5.5 與 GPT-6 Luna 來自 Haiku 5.5 官方公告的對照表（Luna 分數由 Anthropic 測得）。",
    "rows": [
     [
-     "Claude Opus 5.5",
+     "Claude Opus 5.5（舊款）",
      "Anthropic",
      66.4
     ],
@@ -956,7 +1177,7 @@
      37.3
     ],
     [
-     "Claude Sonnet 5.5",
+     "Claude Sonnet 5.5（舊款）",
      "Anthropic",
      70.6
     ],
@@ -984,7 +1205,7 @@
      49.1
     ],
     [
-     "Claude Opus 5.5",
+     "Claude Opus 5.5（舊款）",
      "Anthropic",
      45.5
     ],
@@ -1012,7 +1233,7 @@
      51.4
     ],
     [
-     "Claude Opus 5.5",
+     "Claude Opus 5.5（舊款）",
      "Anthropic",
      42.5
     ],
@@ -1035,7 +1256,7 @@
    "note": "只列同一版本（v2.1）的分數，來源為 Anthropic 公告對照表。 Sonnet 5.5 來自其官方公告。 Haiku 5.5 與 GPT-6 Luna 來自 Haiku 5.5 官方公告的對照表。",
    "rows": [
     [
-     "Claude Opus 5.5",
+     "Claude Opus 5.5（舊款）",
      "Anthropic",
      1846
     ],
@@ -1050,7 +1271,7 @@
      1542
     ],
     [
-     "Claude Sonnet 5.5",
+     "Claude Sonnet 5.5（舊款）",
      "Anthropic",
      1844
     ],
@@ -1070,27 +1291,123 @@
    "title": "Terminal-Bench 4.1：在終端機裡寫程式完成任務（新版）",
    "unit": "%",
    "higher_better": true,
-   "note": "同一張表：OpenAI 在 GPT-6.3 Astra 公告中的對照（Claude 分數由 OpenAI 測得），經媒體轉述（openai.com 在本環境讀不到原文）。和上面的 Terminal-Bench 4.0 是不同版本，不能直接比。",
+   "note": "同一份公告：Anthropic 在 Opus 5.6／Sonnet 5.6 公告（2026-12-21）中的三張對照表，數字一致（GPT 分數由 Anthropic 測得；各模型用最高 effort）。 OpenAI 在 GPT-6.3 Astra 公告裡測的 Claude 分數較低（Opus 5.5、Fable 5.2 都是 65.8%），測法不同，不混放。和上面的 Terminal-Bench 4.0 是不同版本。",
    "rows": [
+    [
+     "Claude Opus 5.6",
+     "Anthropic",
+     73.0
+    ],
+    [
+     "Claude Opus 5.5（舊款）",
+     "Anthropic",
+     69.2
+    ],
+    [
+     "Claude Sonnet 5.5（舊款）",
+     "Anthropic",
+     68.8
+    ],
+    [
+     "Claude Fable 5.2",
+     "Anthropic",
+     68.0
+    ],
+    [
+     "Claude Sonnet 5.6",
+     "Anthropic",
+     67.9
+    ],
     [
      "GPT-6.3 Astra",
      "OpenAI",
      67.3
     ],
     [
-     "Claude Opus 5.5",
+     "GPT-6.2 Sol",
+     "OpenAI",
+     61.5
+    ]
+   ]
+  },
+  {
+   "title": "FrontierCode 2.0 Main：改的程式會不會被開源專案合併",
+   "unit": "%",
+   "higher_better": true,
+   "note": "同一份公告：Anthropic 在 Opus 5.6／Sonnet 5.6 公告（2026-12-21）中的三張對照表，數字一致（GPT 分數由 Anthropic 測得；各模型用最高 effort）。 Claude 新模型與 Fable 5.2 為 Xhigh effort。和上面 Fable 5.2 公告的「FrontierCode 2.0」數字不同（Opus 5.5 那張是 45.5%），測的時間或題組不同，分開放。",
+   "rows": [
+    [
+     "Claude Opus 5.6",
      "Anthropic",
-     65.8
+     57.6
+    ],
+    [
+     "Claude Sonnet 5.6",
+     "Anthropic",
+     52.1
     ],
     [
      "Claude Fable 5.2",
      "Anthropic",
-     65.8
+     50.2
     ],
     [
-     "GPT-6.2 Astra（舊款）",
+     "Claude Opus 5.5（舊款）",
+     "Anthropic",
+     47.3
+    ],
+    [
+     "GPT-6.3 Astra",
      "OpenAI",
-     62.1
+     44.1
+    ],
+    [
+     "GPT-6.2 Sol",
+     "OpenAI",
+     43.8
+    ],
+    [
+     "Claude Sonnet 5.5（舊款）",
+     "Anthropic",
+     42.2
+    ]
+   ]
+  },
+  {
+   "title": "AutomationBench 1.5：商務流程自動化（新版）",
+   "unit": "%",
+   "higher_better": true,
+   "note": "同一份公告：Anthropic 在 Opus 5.6／Sonnet 5.6 公告（2026-12-21）中的三張對照表，數字一致（GPT 分數由 Anthropic 測得；各模型用最高 effort）。 1.5 版和上面的 AutomationBench 是不同版本，不能直接比。",
+   "rows": [
+    [
+     "Claude Opus 5.6",
+     "Anthropic",
+     63.0
+    ],
+    [
+     "Claude Sonnet 5.6",
+     "Anthropic",
+     50.0
+    ],
+    [
+     "Claude Fable 5.2",
+     "Anthropic",
+     45.0
+    ],
+    [
+     "GPT-6.3 Astra",
+     "OpenAI",
+     45.0
+    ],
+    [
+     "Claude Sonnet 5.5（舊款）",
+     "Anthropic",
+     35.0
+    ],
+    [
+     "Claude Opus 5.5（舊款）",
+     "Anthropic",
+     27.0
     ]
    ]
   }
@@ -1116,6 +1433,7 @@
   "2026-11-16 週檢：Anthropic 11-09 推出 Claude Fable 5.2（claude-fable-5-2；$8/$40、cache read $0.20、fast mode $16/$80、1M context、最大輸出 128K；官方模型總覽、定價頁、平台 release notes 與公告），Fable 5.1 改列舊款（官方退役頁仍為 Active，不早於 2027-09-01）。同日的 Claude Mythos 5.2 只開放給通過驗證計畫的組織，本站不列。Fable 5.2 的跑分全部取自官方公告表格；那張表沒有 Terminal-Bench 4.0 與 GDPval-AA，所以那兩張圖沒有 Fable 5.2。同一份公告裡 Opus 5.5 的 AutomationBench 是 42.5%（它自己的公告是 40.0%）、GPT-6 Astra 的 Terminal-Bench-Science 0.1 是 68.1%（Opus 5.5 公告對照表是 64.6%），測的時間不同，卡片保留原出處的數字、圖表只用同一張表。OpenAI 本週沒有新模型或退役（openai/codex 的 models.json 仍是 12 項，與上週相同）；Codex CLI 0.167.1、0.167.2、0.168.0（11-12）、0.169.0（11-13）只有功能更新（日期取自 GitHub 標籤；0.169.0 的內容來自搜尋摘要轉述的官方發行說明，並與 openai/codex 的提交紀錄核對；0.168.0 的發行說明在本環境讀不到）。",
   "2026-12-07 週檢（補做 11-23、11-30 兩週）：OpenAI 11-17 推出 GPT-6.2 Astra 與 GPT-6.2 Sol（openai/codex 官方模型清單已列，Sol 排第一＝Codex 預設；Sol 預設 context 500K、Astra 272K，上限都是 872K），GPT-6 Astra、GPT-6.1 Sol 改列舊款（仍可選）。價格（Astra $8/$40、cached $0.40；Sol $2/$10、cached $0.10）與 OpenAI 公布的跑分只有第三方轉述，openai.com 在本環境連不到、未讀到原文；本站只收 Vals 的 Terminal-Bench 4.0（mini-SWE-agent 測法，與 Anthropic 對照表測法不同，不放進對照圖）。Anthropic 沒有新模型或價格變動（platform.claude.com 模型總覽、退役頁）；claude-sonnet-4-5 已於 11-30 退役、claude-opus-4-5 宣布 2027-01-22 退役、Opus 4.8 的 fast mode 已於 11-30 移除（官方 release notes；這三款本站原本就沒列）。",
   "2026-12-14 週檢：OpenAI 12-11 推出 GPT-6.3 Astra（openai/codex 官方模型清單排第一，GPT-6.2 Astra 改描述為 Previous generation，本站改列舊款；新增 persistent 推理強度）。價格與 OpenAI 公布的 Terminal-Bench 4.1／Terminal-Bench-Science 跑分只有媒體轉述（openai.com 讀不到），另收 Vals 的 Terminal-Bench 4.1 71.72%（測法不同，不放進對照圖）。Terminal-Bench 4.1 對照圖只用 OpenAI 公告同一張表。Anthropic 沒有新模型、退役或價格變動（platform.claude.com 模型總覽、退役頁、release notes 12-08～12-11 只有 API／管理功能）。",
-  "2026-12-21 週檢：兩家都沒有新模型、退役或價格變動（platform.claude.com 模型總覽、退役頁、release notes 12-14～12-18 只有 API／管理功能；openai/codex 官方模型清單與上週相同，共 15 項）。OpenAI 12-18 的 GPT-Live-1.2 是 ChatGPT 語音模型，不在 Codex 清單，本站不列。"
+  "2026-12-21 週檢：兩家都沒有新模型、退役或價格變動（platform.claude.com 模型總覽、退役頁、release notes 12-14～12-18 只有 API／管理功能；openai/codex 官方模型清單與上週相同，共 15 項）。OpenAI 12-18 的 GPT-Live-1.2 是 ChatGPT 語音模型，不在 Codex 清單，本站不列。",
+  "2026-12-28 週檢：Anthropic 12-21 推出 Claude Opus 5.6（claude-opus-5-6，$4/$20）與 Claude Sonnet 5.6（claude-sonnet-5-6，$2/$10），都與上一代同價、1M context、最大輸出 128K、思考一律開啟；官方模型總覽改建議大多數工作先用 Opus 5.6，Opus 5.5、Sonnet 5.5 改列舊款（退役頁仍為 Active）。跑分全部取自官方公告表格（anthropic.com 本週可直接讀取）；Terminal-Bench 4.1 圖改用這張官方表，OpenAI 表的數字留在 GPT-6.3 Astra 卡片。12-21～2027-01-03 符合資格的付費方案用量最多加倍（官方公告）。OpenAI 沒有新模型；第三方報導稱 GPT-5.6 Sol／Terra 目標 12-23 自 Codex 退役，但 openai/codex 官方模型清單 12-27 仍列出，本站暫不改。"
  ]
 }

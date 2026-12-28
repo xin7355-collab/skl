@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21",
+ "checked_at": "2026-12-28",
  "products": [
   {
    "product": "Claude Code",
@@ -151,7 +151,7 @@
     {
      "name": "Artifacts（互動網頁）",
      "icon": "🖼️",
-     "zh": "Claude 直接做出一個可以打開、分享的網頁（報表、小工具、儀表板），不用自己部署。",
+     "zh": "Claude 直接做出一個可以打開、分享的網頁（報表、小工具、儀表板），不用自己部署。 2026-12-21 起多了 Claude 3D Builds：用說的請 Claude 做 3D 模型，可以再修改、匯出給 3D 列印（官方公告）。",
      "how": "說「把結果做成一個網頁給我」。",
      "when": "要看圖表、做小工具、分享給別人",
      "level": "入門",
@@ -206,7 +206,7 @@
     {
      "name": "Fast mode（快速模式）",
      "icon": "🏎️",
-     "zh": "用同一個模型但回得更快（最多約 2.5 倍），費用較高；Opus 5.5 的快速模式 2026-10-15 起在 API 正式提供，Claude Code 裡仍標研究預覽。Opus 4.8 的快速模式 2026-10-30 起停用、11-30 移除，之後要快速模式請改用 Opus 5.5（官方 changelog 2.1.316）。 Fable 5.2 也有快速模式（$16 / $80 每百萬 tokens，2026-11-09 起；官方公告）。 Claude Code 2.1.345 起，訂閱方案開著快速模式時，啟動和 /fast 會提醒：快速模式用的是額外的用量額度（usage credits）。",
+     "zh": "用同一個模型但回得更快（最多約 2.5 倍），費用較高；Opus 5.5 的快速模式 2026-10-15 起在 API 正式提供，Claude Code 裡仍標研究預覽。Opus 4.8 的快速模式 2026-10-30 起停用、11-30 移除，之後要快速模式請改用 Opus 5.5（官方 changelog 2.1.316）。 Fable 5.2 也有快速模式（$16 / $80 每百萬 tokens，2026-11-09 起；官方公告）。 Claude Code 2.1.345 起，訂閱方案開著快速模式時，啟動和 /fast 會提醒：快速模式用的是額外的用量額度（usage credits）。 Opus 5.6 的快速模式目前只在 Google Cloud 提供（$8 / $40），Claude API 即將推出；在其他地方開著快速模式的新工作階段會先留在 Opus 5.5（Claude Code 2.1.354）。",
      "how": "電腦版輸入 /fast 切換。",
      "when": "趕時間、互動很多的時候",
      "level": "進階",
@@ -310,7 +310,7 @@
      "when": "最難、最長的任務，Opus 5.5 調高 effort 還做不好時",
      "level": "入門",
      "mobile": true,
-     "new": true,
+     "new": false,
      "url": "https://code.claude.com/docs/en/changelog"
     },
     {
@@ -418,6 +418,17 @@
      "zh": "Claude Code 2.1.349 起，MCP 伺服器或 claude.ai 連接器在工具呼叫途中要求登入時，會直接跳出登入提示，不會只回一個錯誤。",
      "how": "📱 看到登入提示就點進去登入，回來後 Claude 會繼續。",
      "when": "用 Gmail、日曆等連接器，登入過期時",
+     "level": "入門",
+     "mobile": true,
+     "new": true,
+     "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+     "name": "Opus 5.6／Sonnet 5.6（新的預設）",
+     "icon": "🆕",
+     "zh": "Claude Code 2.1.354（2026-12-21）起，大多數方案的預設 Opus 換成 Opus 5.6、預設 Sonnet 換成 Sonnet 5.6；原本選 5.5 的會自動換過來（Enterprise 要等管理員開放）。新模型的思考強度一律從 medium 開始，之前存的設定不會沿用。",
+     "how": "📱 不用設定，新工作階段自動用新版；想換回舊版，輸入 /model claude-opus-5-5。",
+     "when": "日常寫程式用 Opus 5.6；大量、範圍明確的小工作用 Sonnet 5.6 比較省",
      "level": "入門",
      "mobile": true,
      "new": true,
@@ -1054,6 +1065,17 @@
      "mobile": false,
      "new": true,
      "url": "https://claude.com/docs/cowork/changelog"
+    },
+    {
+     "name": "Opus 5.6／Sonnet 5.6 與假期用量加倍",
+     "icon": "🎁",
+     "zh": "Anthropic 2026-12-21 推出 Opus 5.6 與 Sonnet 5.6，也會逐步用在 Claude Duet；Sonnet 5.6 是免費方案的新預設。2026-12-21 到 2027-01-03（太平洋時間下午 4 點）符合資格的付費方案用量最多加倍（官方公告，有條款限制）。",
+     "how": "📱 打開 Claude App，在輸入框的模型選單選 Opus 5.6 或 Sonnet 5.6；用量加倍不用申請，符合資格會自動套用。",
+     "when": "想用最新模型做較大的任務，或趁假期多用一點時",
+     "level": "入門",
+     "mobile": true,
+     "new": true,
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     }
    ],
    "examples": [
